@@ -60,3 +60,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-floaty, .animate-spin-slow, .animate-ticker, .animate-pulse-ring { animation: none; }
 }
+
+/* Subtle CSS 3D perspective tilt for hero cards */
+.perspective-3d { perspective: 1200px; }
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+  will-change: transform;
+}
+@media (hover: hover) {
+  .card-3d:hover {
+    transform: rotateX(4deg) rotateY(-5deg) translateZ(8px);
+    box-shadow: 0 24px 60px rgba(139, 92, 246, 0.25), 0 0 0 1px rgba(34, 211, 238, 0.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-3d { transition: none; }
+  .card-3d:hover { transform: none; box-shadow: none; }
+}

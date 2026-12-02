@@ -1,9 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { PROBLEMS, RIVALS, ACHIEVEMENTS, DIFF_COLOR } from "@/lib/data";
 import { loadProfile, Profile } from "@/lib/store";
+
+const Arena3D = dynamic(() => import("@/components/Arena3D"), {
+  ssr: false,
+  loading: () => (
+    <div className="mb-3 flex h-56 items-center justify-center rounded-xl border border-cyan-400/20 bg-black/40 text-xs tracking-widest text-zinc-500 sm:h-64">
+      LOADING ARENA CORE…
+    </div>
+  ),
+});
 
 export default function Home() {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -110,9 +120,10 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right: 1v1 face-off card */}
-          <div className="min-w-0">
-            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-black/40 p-5 shadow-[0_0_80px_rgba(34,211,238,0.15)] backdrop-blur sm:p-6">
+          {/* Right: 3D arena + 1v1 face-off card */}
+          <div className="perspective-3d min-w-0">
+            <Arena3D className="mb-3 h-56 sm:h-64" />
+            <div className="card-3d relative overflow-hidden rounded-2xl border border-white/15 bg-black/40 p-5 shadow-[0_0_80px_rgba(34,211,238,0.15)] backdrop-blur sm:p-6">
               <div className="flex items-center justify-between text-[11px] font-semibold tracking-widest text-zinc-400">
                 <span className="flex items-center gap-2">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> NEXT BATTLE · LIVE
@@ -214,7 +225,7 @@ export default function Home() {
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {featured.map((p) => (
-            <Link key={p.id} href={`/problems/${p.slug}`} className="hud-panel group rounded-xl p-5 transition hover:border-cyan-400/50">
+            <Link key={p.id} href={`/problems/${p.slug}`} className="card-3d hud-panel group rounded-xl p-5 transition hover:border-cyan-400/50">
               <div className="flex items-center justify-between gap-2">
                 <span className={`text-xs font-bold ${DIFF_COLOR[p.difficulty]}`}>{p.difficulty}</span>
                 <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-zinc-300">{p.category}</span>
@@ -256,7 +267,7 @@ export default function Home() {
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {top.map((r, i) => (
-            <div key={r.id} className={`hud-panel rounded-xl p-5 ${i === 0 ? "border-amber-400/40" : ""}`}>
+            <div key={r.id} className={`card-3d hud-panel rounded-xl p-5 ${i === 0 ? "border-amber-400/40" : ""}`}>
               <div className="flex items-center justify-between">
                 <span className={`font-display text-2xl font-black ${i === 0 ? "text-amber-300" : i === 1 ? "text-zinc-200" : "text-amber-600"}`}>
                   #{i + 1}

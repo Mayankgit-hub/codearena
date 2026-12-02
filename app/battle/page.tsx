@@ -1,11 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { PROBLEMS, RIVALS, Rival, eloUpdate } from "@/lib/data";
 import { evaluate } from "@/lib/evaluate";
 import { addBattle, loadProfile, saveProfile, Profile } from "@/lib/store";
+
+const Arena3D = dynamic(() => import("@/components/Arena3D"), {
+  ssr: false,
+  loading: () => (
+    <div className="mt-3 flex h-40 items-center justify-center rounded-xl border border-cyan-400/20 bg-black/40 text-xs tracking-widest text-zinc-500">
+      LOADING 3D COMBAT RAIL…
+    </div>
+  ),
+});
 
 type Phase = "pick" | "searching" | "countdown" | "fight" | "done";
 
@@ -185,7 +195,8 @@ function BattleInner() {
             <button onClick={() => { if (timerRef.current) clearInterval(timerRef.current); setPhase("pick"); }} className="rounded-lg border border-rose-400/50 px-3 py-1.5 text-sm text-rose-300">Forfeit</button>
           </div>
 
-          {/* 3D combat rail (CSS visual) */}
+          {/* 3D combat rail — live orbs track each fighter's progress */}
+          <Arena3D variant="faceoff" myProgress={myProgress} rivalProgress={Math.round(rivalProgress)} className="mt-3 h-40 sm:h-48" />
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-cyan-400/30 bg-cyan-400/5 p-4">
               <div className="flex items-center gap-3">
